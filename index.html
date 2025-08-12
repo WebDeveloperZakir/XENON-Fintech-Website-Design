@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xexon - Your Global Fintech Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS starts here */
+        :root {
+            --primary-color: #D4AF37; /* Gold */
+            --secondary-color: #1A2238; /* Navy */
+            --light-text-color: #f5f5f5;
+            --dark-text-color: #333;
+            --background-color-light: #f9f9f9;
+            --background-color-dark: #1A2238; /* Navy */
+            --card-background: #252e46; /* A slightly lighter shade of the dark BG for contrast */
+            --hero-bg-dark: #1A2238; /* Navy */
+            --footer-darker-navy: #12182B; /* Slightly darker for gradient effect */
+        }
+
+        /* General & Layout */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color-dark);
+            color: var(--light-text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3rem; color: var(--light-text-color); }
+        h2 { font-size: 2.5rem; color: var(--light-text-color); }
+        h3 { font-size: 1.5rem; color: var(--light-text-color); }
+
+        p { font-size: 1rem; color: var(--light-text-color); }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background-color: var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--light-text-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Header - Fixed Layout (Video + 2 Images) */
+        .hero-header {
+            position: relative;
+            background-color: var(--hero-bg-dark);
+            min-height: 100vh; /* Use min-height to ensure content fits */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            flex-direction: column; /* Stack content and media */
+        }
+
+        .hero-media-fixed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* Video takes 2/3, images take 1/3 */
+            grid-template-rows: 1fr 1fr; /* Images split vertical space */
+            gap: 5px; /* Small gap between media elements */
+        }
+
+        .hero-media-fixed .media-item {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0,0,0,0.3); /* Fallback background for media items */
+        }
+
+        .hero-media-fixed .media-item img,
+        .hero-media-fixed .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-media-fixed .video-item {
+            grid-column: 1 / 2; /* Video spans first column */
+            grid-row: 1 / 3;    /* Video spans both rows */
+        }
+
+        .hero-media-fixed .image-item-1 {
+            grid-column: 2 / 3; /* First image in second column, first row */
+            grid-row: 1 / 2;
+        }
+
+        .hero-media-fixed .image-item-2 {
+            grid-column: 2 / 3; /* Second image in second column, second row */
+            grid-row: 2 / 3;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Stronger overlay for readability */
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px; /* Add some padding around content */
+        }
+
+        .hero-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-header p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Second Section - Why Xexon */
+        .why-xexon {
+            background-color: var(--secondary-color);
+            text-align: center;
+        }
+
+        .why-xexon h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .why-xexon > p {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.2rem;
+            color: var(--light-text-color);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-background);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        .card img {
+            max-width: 300px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .card p {
+            text-align: center;
+        }
+
+        /* Third Section - Real-World Use Cases */
+        .use-cases {
+            background-color: var(--hero-bg-dark);
+            text-align: center;
+        }
+
+        .use-cases h2 {
+            margin-bottom: 20px;
+        }
+
+        .use-cases > p {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.2rem;
+        }
+
+        .use-case-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .use-case-card {
+            background-color: var(--card-background);
+            padding: 25px;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .use-case-card:hover {
+            transform: scale(1.05);
+        }
+
+        .use-case-card img {
+            max-width: 300px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .use-case-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .use-case-card ul {
+            list-style: none;
+            text-align: center;
+            padding-left: 0;
+        }
+
+        .use-case-card li {
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .use-case-card li::before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -5px;
+        }
+
+/* Contact Section */
+        .contact-section {
+            background-color: rgb(212, 212, 215);
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .contact-section p.intro-text {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            color: var(--light-text-color);
+        }
+
+        .contact-form-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: var(--card-background);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .contact-form-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light-text-color);
+            font-weight: 600;
+            text-align: left;
+            width: 100%;
+        }
+
+        .contact-form-container input[type="text"],
+        .contact-form-container input[type="email"],
+        .contact-form-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background-color: rgba(0,0,0,0.2);
+            color: var(--light-text-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .contact-form-container input[type="text"]:focus,
+        .contact-form-container input[type="email"]:focus,
+        .contact-form-container textarea:focus {
+            border-color: var(--primary-color);
+            background-color: rgba(0,0,0,0.3);
+            outline: none;
+        }
+
+        .contact-form-container textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form-container button {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .contact-form-container button:hover {
+            background-color: #f7d75b;
+            transform: translateY(-2px);
+        }
+
+        .contact-info-details {
+            margin-top: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .contact-info-item {
+            background-color: var(--card-background);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 280px; /* Fixed width for consistency */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .contact-info-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-info-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .contact-info-item p {
+            color: var(--light-text-color);
+            font-size: 1rem;
+        }
+
+        .contact-info-item a {
+            color: var(--light-text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info-item a:hover {
+            color: var(--primary-color);
+        }
+
+
+
+
+
+
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(to right, var(--secondary-color), var(--footer-darker-navy));
+            color: var(--light-text-color);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-col.center-align {
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-col h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: var(--light-text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-logo-img {
+            max-width: 180px;
+            margin-bottom: 20px;
+        }
+
+        .footer-company-info {
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        
+        .footer-contact-info {
+            margin-top: 15px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--light-text-color);
+            font-size: 1.8rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-cta {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .footer-cta h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-cta form {
+            display: flex;
+            justify-content: center;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .footer-cta input[type="email"] {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background-color: rgba(0,0,0,0.2);
+            color: var(--light-text-color);
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+        }
+
+        .footer-cta input[type="email"]::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .footer-cta button {
+            padding: 12px 20px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .footer-cta button:hover {
+            background-color: #f7d75b;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+        }
+
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .hero-header { 
+                min-height: 80vh; /* Adjust height for mobile */
+                padding-top: 100px; /* Add padding to prevent content overlap with nav */
+            }
+            .hero-media-fixed {
+                grid-template-columns: 1fr; /* Stack all media items */
+                grid-template-rows: auto auto auto; /* Each media item gets a row */
+                position: relative; /* Make it flow with content on mobile */
+                height: auto; /* Allow height to adapt */
+            }
+            .hero-media-fixed .video-item,
+            .hero-media-fixed .image-item-1,
+            .hero-media-fixed .image-item-2 {
+                grid-column: auto;
+                grid-row: auto;
+                height: 190px; /* Give a fixed height to media items on mobile */
+            }
+            .hero-overlay {
+                display: none; /* Hide overlay on mobile when media is not background */
+            }
+            .cards-container, .use-case-cards {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-col {
+                align-items: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .footer-cta input[type="email"], .footer-cta button {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            .footer-cta form {
+                flex-direction: column;
+                max-width: 300px;
+            }
+        }
+        /* CSS ends here */
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="container nav-container">
+            <a href="#" class="logo"><img src="img/splash-header-logo.png" alt=""></a>
+            <div class="nav-links">
+                <a href="#why-xexon">Why Xexon?</a>
+                <a href="#use-cases">Real-World Use Cases</a>
+                <a href="#">Pricing</a>
+                <a href="#">Support</a>
+                <a href="#">Contact</a>
+                 <button style="color: #ffffff;width: 150px;height:42px ;background-color: #D4AF37;margin-left: 160px;border-radius: 10px;font-size: 15px;" >Sign In / Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    
+    <!-- Hero Header - Fixed Layout (Video + 2 Images) -->
+    <header class="hero-header" id="hero-header">
+        <div class="hero-media-fixed">
+            <div class="media-item video-item">
+                <video autoplay muted loop>
+                    <source src="img/Videos/forHero header.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="media-item image-item-1">
+                <img src="img/Human Models/e/visa0002.png" alt="Crypto Debit Card">
+            </div>
+            <div class="media-item image-item-2">
+                <img src="img/Human Models/e/visa0003.png" alt="Financial Dashboard">
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 style="color: #D4AF37;">Cash Out Crypto Assets Easily</h1>
+            <p style="font-size: 22px;">Use the Xexon crypto debit card at any Visa, Mastercard, or UnionPay merchant or ATM worldwide. Top up instantly using crypto assets like Bitcoin.<br><br>Plus — Tier-1 offshore bank account, secure crypto wallet, diverse derivatives trading, crypto-backed loans.</p>
+            <br><br>
+            <button style="color: #000000;width: 130px;height:42px ;background-color: #D4AF37;border-radius: 10px;font-size: 16px;" ><b>Get Started</b></button>
+        </div>
+    </header>
+
+    <!-- Second Section - Why Xexon -->
+    <section class="why-xexon section" id="why-xexon">
+        <div class="container">
+            <h2>Why Xexon?</h2>
+            <p>Grow your wealth privately—and spend it in the real world.</p>
+            <br>
+            <div class="cards-container">
+                <div class="card">
+                    <img src="img/Human Models/e/offshorebank0001.png" alt="Offshore Bank Account Icon">
+                    <h3>Tier-1 bank account—even for offshore entities</h3>
+                    <p>Open with simple KYC—no mountains of paperwork, even for BVI, Seychelles, or newly formed companies.</p>
+                </div>
+                <div class="card">
+                    <img src="img/Human Models/e/visa0001.png" alt="Anonymous Visa Debit Card Icon">
+                    <h3>Anonymous Visa debit card, crypto-funded in seconds</h3>
+                    <p>Convert crypto to USD in a few clicks and pay in 200+ countries; your bank balance stays ready.</p>
+                </div>
+                <div class="card">
+                    <img src="img/Human Models/f/security0002.png" alt="Private Investing Icon">
+                    <h3>Private, versatile investing</h3>
+                    <p>From spot to derivatives, we offer a wide range of trades while keeping you discreet—VIPs get bespoke management.</p>
+                </div>
+                <div class="card">
+                    <img src="img/icon_0117.png" alt="One Dashboard Icon">
+                    <h3>One dashboard, all moves</h3>
+                    <p>Wire funds, swap wallets, and load your card—everything online in a single interface.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Third Section - Real-World Use Cases -->
+    <section class="use-cases section" id="use-cases">
+        <div class="container">
+            <h2 style="color: #D4AF37;">Real-World Use Cases</h2>
+            <p>Grow wealth offshore, then wire, swipe, or withdraw cash anytime.</p>
+            <br>
+            <div class="use-case-cards">
+                <div class="use-case-card">
+                    <img src="img/Human Models/e/offshorebank0004.png" alt="Offshore Bank Use Case">
+                    <h3>Offshore Bank Account</h3>
+                    <ul>
+                        <li>Store assets privately</li>
+                        <li>Buy overseas property via wire transfer</li>
+                        <li>Purchase yachts, foreign equities, other high-value assets</li>
+                        <li>Pay international suppliers and B2B invoices</li>
+                    </ul>
+                </div>
+                <div class="use-case-card">
+                    <img src="img/Human Models/e/wallet0002.png" alt="Secure Crypto Wallet Use Case">
+                    <h3>Secure Crypto Wallet</h3>
+                    <ul>
+                        <li>Safeguard your crypto</li>
+                        <li>Instantly send cross-border payroll and fees</li>
+                        <li>Swap to USD and top up your card or transfer funds</li>
+                    </ul>
+                </div>
+                <div class="use-case-card">
+                    <img src="img/Human Models/e/visa0003.png" alt="Anonymous Visa Debit Card Use Case">
+                    <h3>Anonymous Visa Debit Card</h3>
+                    <ul>
+                        <li>Pay at any Visa merchant worldwide</li>
+                        <li>Withdraw local currency at ATMs everywhere</li>
+                    </ul>
+                </div>
+                <div class="use-case-card">
+                    <img src="img/Human Models/e/wallet0003.png" alt="Trading Platform Use Case">
+                    <h3>Trading Platform</h3>
+                    <ul>
+                        <li>Spot crypto trading</li>
+                        <li>Leveraged futures and options</li>
+                        <li>Arbitrage and position trades to grow your BTC</li>
+                    </ul>
+                </div>
+                <div class="use-case-card">
+                    <img src="img/VisaCard (1).png" alt="Credit Use Case">
+                    <h3>Credit</h3>
+                    <ul>
+                        <li>Borrow USD against BTC collateral for working capital or investment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-image: url(img/0003.png); background-size: cover;opacity: .7;" class="contact-section section" id="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p style="color: #D4AF37;" class="intro-text">Have questions or need assistance? Reach out to us through the form below or using our direct contact information.</p>
+            
+            <div class="contact-form-container">
+                <form action="#" method="POST">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+
+            <div class="contact-info-details">
+                <div class="contact-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:info@xexon.com">info@xexon.com</a></p>
+                    <p>We typically respond within 24 hours.</p>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Call Us</h3>
+                    <p>+44 20 1234 5678</p>
+                    <p>Mon - Fri, 9 AM - 5 PM GMT</p>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Our Office</h3>
+                    <p>2 Puddle Dock, London</p>
+                    <p>EC4V 3DB, United Kingdom</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col center-align">
+                <img src="img/splash-header-logo.png" alt="Xexon Footer Logo" class="footer-logo-img">
+                <p class="footer-company-info">Raderman Inc.</p>
+                <p class="footer-company-info">2 Puddle Dock, London EC4V 3DB, United Kingdom</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#why-xexon">Why Xexon?</a></li>
+                    <li><a href="#use-cases">Real-World Use Cases</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Connect With Us</h3>
+                <p class="footer-contact-info">Email: <a href="mailto:info@xexon.com">info@xexon.com</a></p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-cta">
+            <h3>Stay Updated with Xexon</h3>
+            <form action="#" method="POST">
+                <input type="email" placeholder="Enter your email for updates" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        <div style="background-color: #04123b;padding-bottom: 30px;font color: #000;: #000000;" class="container copyright">
+            <p>&copy; 2025 Xexon. All Rights Reserved. | Developed by Zakir Hossain</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript starts here -->
+    <script>
+        // No JavaScript needed for a fixed hero section layout.
+        // The previous carousel script has been removed.
+    </script>
+    <!-- JavaScript ends here -->
+
+</body>
+</html>
